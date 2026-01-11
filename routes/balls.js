@@ -10,7 +10,7 @@ router.get("/:nick", async function(req, res, next) {
    var balls = await Balls.find({nick: req.params.nick});
    console.log(balls)
    if(!balls.length) return next(new Error("Нет такого мяча в нашем магазине"))
-       var puffer = balls[0];
+       var ball = balls[0];
        res.render('ball', {
            title: ball.title,
            picture: ball.avatar,
