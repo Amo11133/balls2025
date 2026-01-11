@@ -6,17 +6,29 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express' });
 });
 
-/* Страница Футбольного*/
+/* Страница футбольного */
 router.get('/football', function(req, res, next) {
-    res.send("<h1>Страница футбольного мяча</h1>")
+    res.render('ball', {
+        title: "Football Ball",
+        picture: "images/football.jpg",
+        desc: "Футбольный мяч используется для игры ногами, имеет сферическую форму, прочную оболочку, обеспечивает контроль, точность ударов и динамику матча профессионального уровня."
+    });
 });
-/* Страница Баскетбольного */
+/* Страница баскетбольного */
 router.get('/basketball', function(req, res, next) {
-    res.send("<h1>Страница баскетбольного мяча</h1>")
+    res.render('ball', {
+        title: "Basketball Ball",
+        picture: "images/basketball.jpg",
+        desc: "Баскетбольный мяч предназначен для игры руками, отличается рифленой поверхностью, хорошим сцеплением, упругостью, точным отскоком и контролем во время активных матчей."
+    });
+});
+/* Страница теннисного */
+router.get('/tennis', function(req, res, next) {
+    res.render('ball', {
+        title: "Tennis Ball",
+        picture: "images/tennis.jpg",
+        desc: "Теннисный мяч легкий, покрыт ворсом, используется ракетками, обеспечивает скорость полета, вращение, отскок и точность ударов на корте во время игры."
+    });
 });
 
-/* Страница Теннисного */
-router.get('/tennis', function(req, res, next) {
-    res.send("<h1>Страница теннисного мяча</h1>")
-});
 module.exports = router;
