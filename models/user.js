@@ -22,7 +22,6 @@ var userSchema = new Schema({
        default: Date.now
    }
 })
-
 userSchema.virtual("password").set(function(password){
     this._purePassword = password
     this.salt = Math.random() + ""
@@ -34,4 +33,9 @@ userSchema.virtual("password").set(function(password){
 userSchema.methods.encryptPassword = function(password){
     return crypto.createHmac('sha1', this.salt).update(password).digest('hex')
 }
+userSchema.methods.checkPassword = function(password){
+   return this.encryptPassword(password) === this.hashedPassword
+}
+
+
 module.exports.User = mongoose.model("User", userSchema)
